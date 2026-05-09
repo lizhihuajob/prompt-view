@@ -1,0 +1,28 @@
+{
+    "prompt": [
+        {
+            "id": "1",
+            "prompt": "设计并实现一个用户认证系统，包含登录、注册和密码重置功能。",
+            "diffculty": "中等",
+            "category": "后端开发",
+            "tech_stack": "Python, Flask, PostgreSQL",
+            "module_tags": "用户管理, 安全模块"
+        },
+        {
+            "id": "2",
+            "prompt": "创建一个响应式的商品列表页面，支持筛选、排序和分页功能。",
+            "diffculty": "简单",
+            "category": "前端开发",
+            "tech_stack": "React, Bootstrap, Axios",
+            "module_tags": "商品展示, 列表组件"
+        },
+        {
+            "id": "3",
+            "prompt": "实现一个实时聊天功能，支持一对一和群组聊天。",
+            "diffculty": "困难",
+            "category": "全栈开发",
+            "tech_stack": "Node.js, Socket.io, MongoDB",
+            "module_tags": "即时通讯, 实时通信"
+        }
+    ]
+}
