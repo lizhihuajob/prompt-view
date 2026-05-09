@@ -49,10 +49,27 @@ def index():
 @app.route('/api/prompts', methods=['GET'])
 def get_prompts():
     try:
+        search_query = request.args.get('q', '').strip()
+        
         with db_lock:
             conn = get_db_connection()
             cursor = conn.cursor()
-            cursor.execute('SELECT id, prompt, difficulty, category, tech_stack, module_tags FROM prompts')
+            
+            if search_query:
+                search_pattern = f'%{search_query}%'
+                cursor.execute('''
+                    SELECT id, prompt, difficulty, category, tech_stack, module_tags 
+                    FROM prompts 
+                    WHERE id LIKE ? 
+                       OR prompt LIKE ? 
+                       OR difficulty LIKE ? 
+                       OR category LIKE ? 
+                       OR tech_stack LIKE ? 
+                       OR module_tags LIKE ?
+                ''', (search_pattern, search_pattern, search_pattern, search_pattern, search_pattern, search_pattern))
+            else:
+                cursor.execute('SELECT id, prompt, difficulty, category, tech_stack, module_tags FROM prompts')
+            
             rows = cursor.fetchall()
             conn.close()
 
@@ -67,7 +84,7 @@ def get_prompts():
                     'module_tags': row['module_tags']
                 })
             
-            return jsonify({'success': True, 'data': prompts})
+            return jsonify({'success': True, 'data': prompts, 'search_query': search_query})
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 
